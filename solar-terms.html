@@ -124,29 +124,6 @@
             font-size: 0.85rem;
         }
         
-        .favorite-btn-card {
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 5px;
-            border-radius: 50%;
-            transition: all 0.3s ease;
-        }
-        
-        .favorite-btn-card:hover {
-            background-color: rgba(139, 0, 0, 0.1);
-        }
-        
-        .favorite-btn-card .heart-icon {
-            font-size: 1.4rem;
-            color: var(--light-red);
-            transition: all 0.3s ease;
-        }
-        
-        .favorite-btn-card.active .heart-icon {
-            color: var(--primary-red);
-        }
-        
         /* 模态框样式 */
         .modal-overlay {
             display: none;
@@ -525,7 +502,7 @@
                             <div class="term-card-date">${term.date}</div>
                         </div>
                         <button class="favorite-btn-card ${isFavorite ? 'active' : ''}" onclick="event.stopPropagation(); toggleTermFavorite('${term.id}', this)">
-                            <span class="heart-icon">${isFavorite ? '♥' : '♡'}</span>
+                            <span class="heart-icon"></span>
                         </button>
                     </div>
                     <p class="term-card-desc">${term.description}</p>
@@ -576,7 +553,7 @@
                                     <div class="term-card-date">${term.date}</div>
                                 </div>
                                 <button class="favorite-btn-card active" onclick="event.stopPropagation(); toggleTermFavorite('${term.id}', this); renderFavorites(); renderTerms();">
-                                    <span class="heart-icon">♥</span>
+                                    <span class="heart-icon"></span>
                                 </button>
                             </div>
                         </div>
@@ -603,7 +580,7 @@
                                     <span class="tag">${recipe.termName}节气</span>
                                 </div>
                                 <button class="favorite-btn-card active" onclick="toggleRecipeFavorite('${recipe.id}', this); renderFavorites();">
-                                    <span class="heart-icon">♥</span>
+                                    <span class="heart-icon"></span>
                                 </button>
                             </div>
                             <div class="modal-recipe-desc">${recipe.description}</div>
@@ -625,8 +602,6 @@
             const isNowFavorite = favoritesManager.toggleTermFavorite(termId);
             
             button.classList.toggle('active', isNowFavorite);
-            const heartIcon = button.querySelector('.heart-icon');
-            heartIcon.textContent = isNowFavorite ? '♥' : '♡';
             
             showToast(isNowFavorite ? '节气已添加到收藏' : '节气已取消收藏');
         }
@@ -636,8 +611,6 @@
             const isNowFavorite = favoritesManager.toggleRecipeFavorite(recipeId);
             
             button.classList.toggle('active', isNowFavorite);
-            const heartIcon = button.querySelector('.heart-icon');
-            heartIcon.textContent = isNowFavorite ? '♥' : '♡';
             
             showToast(isNowFavorite ? '食谱已添加到收藏' : '食谱已取消收藏');
         }
@@ -661,7 +634,7 @@
                             <div class="modal-recipe-header">
                                 <div class="modal-recipe-name">${recipe.name}</div>
                                 <button class="favorite-btn-card ${isRecipeFavorite ? 'active' : ''}" onclick="toggleRecipeFavorite('${recipe.id}', this)">
-                                    <span class="heart-icon">${isRecipeFavorite ? '♥' : '♡'}</span>
+                                    <span class="heart-icon"></span>
                                 </button>
                             </div>
                             <div class="modal-recipe-desc">${recipe.description}</div>

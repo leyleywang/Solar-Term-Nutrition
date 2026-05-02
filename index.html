@@ -208,30 +208,6 @@
             color: var(--text-brown);
         }
         
-        .favorite-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 5px;
-            border-radius: 50%;
-            transition: all 0.3s ease;
-        }
-        
-        .favorite-btn:hover {
-            background-color: rgba(139, 0, 0, 0.1);
-        }
-        
-        .favorite-btn .heart-icon {
-            font-size: 1.5rem;
-            color: var(--light-red);
-            transition: all 0.3s ease;
-        }
-        
-        .favorite-btn.active .heart-icon {
-            color: var(--primary-red);
-            fill: var(--primary-red);
-        }
-        
         .diet-principle {
             background-color: rgba(139, 0, 0, 0.05);
             padding: 15px;
@@ -292,7 +268,7 @@
                 </div>
                 <div class="favorite-status">
                     <button class="favorite-btn" id="term-favorite-btn" onclick="toggleTermFavorite()">
-                        <span class="heart-icon">♡</span>
+                        <span class="heart-icon"></span>
                     </button>
                     <span id="term-favorite-text">收藏</span>
                 </div>
@@ -407,7 +383,7 @@
                     <div class="recipe-header">
                         <div class="recipe-name">${recipe.name}</div>
                         <button class="favorite-btn ${isFavorite ? 'active' : ''}" onclick="toggleRecipeFavorite('${recipe.id}', this)">
-                            <span class="heart-icon">${isFavorite ? '♥' : '♡'}</span>
+                            <span class="heart-icon"></span>
                         </button>
                     </div>
                     <p class="recipe-desc">${recipe.description}</p>
@@ -464,8 +440,6 @@
             const isNowFavorite = favoritesManager.toggleRecipeFavorite(recipeId);
             
             button.classList.toggle('active', isNowFavorite);
-            const heartIcon = button.querySelector('.heart-icon');
-            heartIcon.textContent = isNowFavorite ? '♥' : '♡';
             
             showToast(isNowFavorite ? '食谱已添加到收藏' : '食谱已取消收藏');
         }
@@ -479,7 +453,6 @@
             const text = document.getElementById('term-favorite-text');
             
             btn.classList.toggle('active', isFavorite);
-            btn.querySelector('.heart-icon').textContent = isFavorite ? '♥' : '♡';
             text.textContent = isFavorite ? '已收藏' : '收藏';
         }
         

@@ -140,8 +140,62 @@
         }
         
         .result-icon {
-            font-size: 4rem;
-            margin-bottom: 15px;
+            width: 5rem;
+            height: 5rem;
+            margin: 0 auto 15px;
+            display: inline-block;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .result-icon.icon-yinyang {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="%238B0000" stroke-width="1"/><path fill="%238B0000" d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18A6,6 0 0,0 12,6M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 12,9M12,10.5A1.5,1.5 0 0,1 13.5,12A1.5,1.5 0 0,1 12,13.5A1.5,1.5 0 0,1 10.5,12A1.5,1.5 0 0,1 12,10.5Z"/></svg>');
+        }
+
+        .result-icon.icon-strength {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M18.77,11H21V13H18.77L19.88,18.76L17.12,19.5L16,13.73L14.88,19.5L12.12,18.76L13.23,13H7V11H10.77L10.38,9H3V7H11L12,2H14L15,7H23V9H16.62L18.77,11Z"/></svg>');
+        }
+
+        .result-icon.icon-fire {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M12,23A8,8 0 0,1 4,15C4,10 7,6.5 10,3C11,5 12,7.5 12,10C12,8 12.5,5.5 14,3C16.5,6.5 20,10 20,15A8,8 0 0,1 12,23M12,17A3,3 0 0,0 15,14C15,11.5 13,9.5 13,7C13,9.5 11,11.5 11,14A3,3 0 0,0 12,17Z"/></svg>');
+        }
+
+        .result-icon.icon-water {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M12,2A8,8 0 0,0 4,10A8,8 0 0,0 12,18A8,8 0 0,0 20,10A8,8 0 0,0 12,2M12,4.15C15.28,6.92 18,9.38 18,10A6,6 0 0,1 12,16.5A6,6 0 0,1 6,10.5C6,9.38 8.72,6.92 12,4.15Z"/><path d="M12,6C14.77,8.19 16,9.68 16,10.5A4,4 0 0,1 12,14.5A4,4 0 0,1 8,10.5C8,9.68 9.23,8.19 12,6Z"/></svg>');
+        }
+
+        .result-icon.icon-bubbles {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%238B0000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="7" r="3"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="7" r="2.5"/><circle cx="15" cy="17" r="2"/><circle cx="9" cy="18" r="2.5"/></svg>');
+        }
+
+        .result-icon.icon-thermometer {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M15,13V5A3,3 0 0,0 9,5V13A5.96,5.96 0 0,0 8,16A4,4 0 0,0 12,20A4,4 0 0,0 16,16A5.96,5.96 0 0,0 15,13M12,4A1,1 0 0,1 13,5V8H11V5A1,1 0 0,1 12,4Z"/></svg>');
+        }
+
+        .result-icon.icon-cycle {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%238B0000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1,4V10H7"/><path d="M1,10C1,5.03 5.03,1 10,1C12.22,1 14.26,1.8 15.84,3.17"/><path d="M23,20V14H17"/><path d="M23,14C23,18.97 18.97,23 14,23C11.78,23 9.74,22.2 8.16,20.83"/><circle cx="12" cy="12" r="4"/></svg>');
+        }
+
+        .result-icon.icon-wind {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%238B0000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5,17C17.54,17 20,14.54 20,11.5C20,8.46 17.54,6 14.5,6H5M18,8.5C19.93,8.5 21.5,6.93 21.5,5C21.5,3.07 19.93,1.5 18,1.5"/><path d="M16,13C18.21,13 20,11.21 20,9C20,6.79 18.21,5 16,5"/><path d="M6,18C9.31,18 12,15.31 12,12C12,8.69 9.31,6 6,6"/><path d="M10,16C11.66,16 13,14.66 13,13C13,11.34 11.66,10 10,10"/><path d="M14.5,17H1"/><path d="M18,8.5H9"/><path d="M16,13H7"/><path d="M6,18H3"/></svg>');
+        }
+
+        .result-icon.icon-shield {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,3.15L19,6.3V11C19,15.64 16.09,20.15 12,21.1C7.91,20.15 5,15.64 5,11V6.3L12,3.15Z"/><path d="M12,7.5C14.21,7.5 16,9.29 16,11.5C16,13.71 14.21,15.5 12,15.5C9.79,15.5 8,13.71 8,11.5C8,9.29 9.79,7.5 12,7.5M12,9C10.62,9 9.5,10.12 9.5,11.5C9.5,12.88 10.62,14 12,14C13.38,14 14.5,12.88 14.5,11.5C14.5,10.12 13.38,9 12,9Z"/></svg>');
+        }
+
+        /* 警告图标样式 */
+        .warning-icon {
+            display: inline-block;
+            width: 1.2rem;
+            height: 1.2rem;
+            vertical-align: middle;
+            margin-right: 4px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M1,21H23L12,2L1,21M13,19H11V17H13V19M13,15H11V9H13V15Z"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
         }
         
         .result-title {
@@ -357,7 +411,7 @@
             <h3>关于中医体质自测</h3>
             <p>中医将人的体质分为九种类型：平和体质、气虚体质、阳虚体质、阴虚体质、痰湿体质、湿热体质、血瘀体质、气郁体质、特禀体质。</p>
             <p style="margin-top: 10px;">通过以下10道问题，您可以了解自己的体质类型，并获得针对性的饮食建议和养生指导。请根据您的实际情况选择最符合的选项。</p>
-            <p style="margin-top: 10px; font-style: italic; color: var(--text-brown);">⚠️ 提示：本测试仅供参考，如有健康问题请咨询专业医生。</p>
+            <p style="margin-top: 10px; font-style: italic; color: var(--text-brown);"><span class="warning-icon"></span>提示：本测试仅供参考，如有健康问题请咨询专业医生。</p>
         </section>
         
         <!-- 开始测试按钮 -->
@@ -425,20 +479,20 @@
         let answers = [];
         let testStarted = false;
         
-        // 获取体质图标
-        function getConstitutionIcon(constitutionId) {
-            const icons = {
-                'pinghe': '☯️',
-                'qixu': '💪',
-                'yangxu': '🔥',
-                'yinxu': '💧',
-                'tanshi': '🫧',
-                'shire': '🌡️',
-                'xueyu': '💫',
-                'qiyu': '🌀',
-                'texie': '🛡️'
+        // 获取体质图标CSS类名
+        function getConstitutionIconClass(constitutionId) {
+            const iconClasses = {
+                'pinghe': 'icon-yinyang',
+                'qixu': 'icon-strength',
+                'yangxu': 'icon-fire',
+                'yinxu': 'icon-water',
+                'tanshi': 'icon-bubbles',
+                'shire': 'icon-thermometer',
+                'xueyu': 'icon-cycle',
+                'qiyu': 'icon-wind',
+                'texie': 'icon-shield'
             };
-            return icons[constitutionId] || '💚';
+            return iconClasses[constitutionId] || 'icon-yinyang';
         }
         
         // 开始测试
@@ -569,12 +623,12 @@
             
             // 适合食物标签
             const suitableTags = result.suitableFoods.map(food => 
-                `<span class="food-tag suitable">✅ ${food}</span>`
+                `<span class="food-tag suitable">${food}</span>`
             ).join('');
             
             // 避免食物标签
             const avoidTags = result.avoidFoods.map(food => 
-                `<span class="food-tag avoid">❌ ${food}</span>`
+                `<span class="food-tag avoid">${food}</span>`
             ).join('');
             
             // 养生要点
@@ -584,7 +638,7 @@
             
             resultContainer.innerHTML = `
                 <div class="result-header">
-                    <div class="result-icon">${getConstitutionIcon(result.id)}</div>
+                    <div class="result-icon ${getConstitutionIconClass(result.id)}"></div>
                     <div class="result-title">${result.name}</div>
                     <div class="result-subtitle">${result.description}</div>
                 </div>

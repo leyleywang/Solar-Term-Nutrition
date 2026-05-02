@@ -202,41 +202,258 @@ main {
     transform: scale(1.2);
 }
 
-/* 统一的收藏图标样式 - 使用伪元素确保大小一致 */
+/* ============================================
+   SVG 图标系统
+   ============================================ */
+
+/* 实心心形SVG - 已收藏状态 */
+.icon-heart-filled {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 空心心形SVG - 未收藏状态 */
+.icon-heart-outline {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23CD5C5C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 叶子图标 - 节气库 */
+.icon-leaf {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 中医图标 - 体质自测 */
+.icon-medicine {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,7A1,1 0 0,0 10,8V11H7A1,1 0 0,0 6,12V13A1,1 0 0,0 7,14H10V17A1,1 0 0,0 11,18H13A1,1 0 0,0 14,17V14H17A1,1 0 0,0 18,13V12A1,1 0 0,0 17,11H14V8A1,1 0 0,0 13,7H11Z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 茶杯图标 - 养生茶饮 */
+.icon-teacup {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M2,21H20V19H2M20,8V5H18V8H20M20,3A2,2 0 0,1 22,5V8A2,2 0 0,1 20,10H18V13A4,4 0 0,1 14,17H8A4,4 0 0,1 4,13V3H20M16,5H6V13A2,2 0 0,0 8,15H14A2,2 0 0,0 16,13V5Z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 春季图标 - 花朵 */
+.icon-spring {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M12,2C14.3,2 16.6,2.9 18,4.6C19.4,6.3 20,8.6 20,11C20,13.4 19.4,15.7 18,17.4C16.6,19.1 14.3,20 12,20C9.7,20 7.4,19.1 6,17.4C4.6,15.7 4,13.4 4,11C4,8.6 4.6,6.3 6,4.6C7.4,2.9 9.7,2 12,2M12,4C10.2,4 8.5,4.8 7.5,6.2C6.5,7.6 6,9.3 6,11C6,12.7 6.5,14.4 7.5,15.8C8.5,17.2 10.2,18 12,18C13.8,18 15.5,17.2 16.5,15.8C17.5,14.4 18,12.7 18,11C18,9.3 17.5,7.6 16.5,6.2C15.5,4.8 13.8,4 12,4Z"/><circle cx="12" cy="11" r="3"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 夏季图标 - 太阳 */
+.icon-summer {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,2L14.39,5.42C13.65,5.15 12.84,5 12,5C11.16,5 10.35,5.15 9.61,5.42L12,2M3.34,7L7.5,6.65C6.9,7.16 6.36,7.78 5.94,8.5C5.5,9.24 5.25,10 5.11,10.79L3.34,7M3.36,17L5.12,13.23C5.26,14 5.53,14.78 5.95,15.5C6.37,16.24 6.91,16.86 7.5,17.37L3.36,17M20.65,7L18.88,10.79C18.74,10 18.47,9.23 18.05,8.5C17.63,7.78 17.1,7.15 16.5,6.64L20.65,7M20.64,17L16.5,17.36C17.09,16.85 17.63,16.22 18.05,15.5C18.47,14.77 18.74,14 18.87,13.21L20.64,17M12,22L9.59,18.56C10.33,18.83 11.14,19 12,19C12.82,19 13.63,18.83 14.37,18.56L12,22Z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 秋季图标 - 枫叶 */
+.icon-autumn {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/><path d="M15,5C15.55,5 16,4.55 16,4C16,3.45 15.55,3 15,3C14.45,3 14,3.45 14,4C14,4.55 14.45,5 15,5ZM18,8C18.55,8 19,7.55 19,7C19,6.45 18.55,6 18,6C17.45,6 17,6.45 17,7C17,7.55 17.45,8 18,8ZM7,10C7.55,10 8,9.55 8,9C8,8.45 7.55,8 7,8C6.45,8 6,8.45 6,9C6,9.55 6.45,10 7,10Z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 冬季图标 - 雪花 */
+.icon-winter {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%238B0000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="3" r="1.5"/><circle cx="21" cy="12" r="1.5"/><circle cx="12" cy="21" r="1.5"/><circle cx="3" cy="12" r="1.5"/><circle cx="6.34" cy="6.34" r="1"/><circle cx="17.66" cy="6.34" r="1"/><circle cx="17.66" cy="17.66" r="1"/><circle cx="6.34" cy="17.66" r="1"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 阴阳图标 - 平和体质 */
+.icon-yinyang {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="%238B0000" stroke-width="1"/><path fill="%238B0000" d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18A6,6 0 0,0 12,6M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 12,9M12,10.5A1.5,1.5 0 0,1 13.5,12A1.5,1.5 0 0,1 12,13.5A1.5,1.5 0 0,1 10.5,12A1.5,1.5 0 0,1 12,10.5Z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 力量图标 - 气虚体质 */
+.icon-strength {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M18.77,11H21V13H18.77L19.88,18.76L17.12,19.5L16,13.73L14.88,19.5L12.12,18.76L13.23,13H7V11H10.77L10.38,9H3V7H11L12,2H14L15,7H23V9H16.62L18.77,11Z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 火焰图标 - 阳虚体质 */
+.icon-fire {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M12,23A8,8 0 0,1 4,15C4,10 7,6.5 10,3C11,5 12,7.5 12,10C12,8 12.5,5.5 14,3C16.5,6.5 20,10 20,15A8,8 0 0,1 12,23M12,17A3,3 0 0,0 15,14C15,11.5 13,9.5 13,7C13,9.5 11,11.5 11,14A3,3 0 0,0 12,17Z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 水滴图标 - 阴虚体质 */
+.icon-water {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M12,2A8,8 0 0,0 4,10A8,8 0 0,0 12,18A8,8 0 0,0 20,10A8,8 0 0,0 12,2M12,4.15C15.28,6.92 18,9.38 18,10A6,6 0 0,1 12,16A6,6 0 0,1 6,10C6,9.38 8.72,6.92 12,4.15Z"/><path d="M12,6C14.77,8.19 16,9.68 16,10.5A4,4 0 0,1 12,14.5A4,4 0 0,1 8,10.5C8,9.68 9.23,8.19 12,6Z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 气泡图标 - 痰湿体质 */
+.icon-bubbles {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%238B0000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="7" r="3"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="7" r="2.5"/><circle cx="15" cy="17" r="2"/><circle cx="9" cy="18" r="2.5"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 温度计图标 - 湿热体质 */
+.icon-thermometer {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M15,13V5A3,3 0 0,0 9,5V13A5.96,5.96 0 0,0 8,16A4,4 0 0,0 12,20A4,4 0 0,0 16,16A5.96,5.96 0 0,0 15,13M12,4A1,1 0 0,1 13,5V8H11V5A1,1 0 0,1 12,4Z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 循环图标 - 血瘀体质 */
+.icon-cycle {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%238B0000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1,4V10H7"/><path d="M1,10C1,5.03 5.03,1 10,1C12.22,1 14.26,1.8 15.84,3.17"/><path d="M23,20V14H17"/><path d="M23,14C23,18.97 18.97,23 14,23C11.78,23 9.74,22.2 8.16,20.83"/><circle cx="12" cy="12" r="4"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 风图标 - 气郁体质 */
+.icon-wind {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%238B0000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5,17C17.54,17 20,14.54 20,11.5C20,8.46 17.54,6 14.5,6H5M18,8.5C19.93,8.5 21.5,6.93 21.5,5C21.5,3.07 19.93,1.5 18,1.5"/><path d="M16,13C18.21,13 20,11.21 20,9C20,6.79 18.21,5 16,5"/><path d="M6,18C9.31,18 12,15.31 12,12C12,8.69 9.31,6 6,6"/><path d="M10,16C11.66,16 13,14.66 13,13C13,11.34 11.66,10 10,10"/><path d="M14.5,17H1"/><path d="M18,8.5H9"/><path d="M16,13H7"/><path d="M6,18H3"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 盾牌图标 - 特禀体质 */
+.icon-shield {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,3.15L19,6.3V11C19,15.64 16.09,20.15 12,21.1C7.91,20.15 5,15.64 5,11V6.3L12,3.15Z"/><path d="M12,7.5C14.21,7.5 16,9.29 16,11.5C16,13.71 14.21,15.5 12,15.5C9.79,15.5 8,13.71 8,11.5C8,9.29 9.79,7.5 12,7.5M12,9C10.62,9 9.5,10.12 9.5,11.5C9.5,12.88 10.62,14 12,14C13.38,14 14.5,12.88 14.5,11.5C14.5,10.12 13.38,9 12,9Z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 警告图标 */
+.icon-warning {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M1,21H23L12,2L1,21M13,19H11V17H13V19M13,15H11V9H13V15Z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* ============================================
+   统一的收藏图标样式
+   ============================================ */
+
+/* 统一的收藏图标容器 */
 .heart-icon {
     display: inline-block;
     width: 1.5rem;
     height: 1.5rem;
-    line-height: 1.5rem;
-    font-size: 1.5rem;
-    text-align: center;
     position: relative;
-    font-family: sans-serif;
-}
-
-.heart-icon::before {
-    content: '❤';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     transition: all 0.3s ease;
 }
 
-/* 未收藏状态 - 空心/浅色 */
-.favorite-btn:not(.active) .heart-icon::before {
-    content: '♡';
-    color: var(--light-red);
+/* 未收藏状态 - 空心 + 浅色 */
+.favorite-btn:not(.active) .heart-icon {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23CD5C5C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
 }
 
-/* 已收藏状态 - 实心/深色 */
-.favorite-btn.active .heart-icon::before {
-    content: '♥';
-    color: var(--primary-red);
+/* 已收藏状态 - 实心 + 朱砂红 */
+.favorite-btn.active .heart-icon {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 卡片上的收藏按钮图标大小 */
+.favorite-btn-card .heart-icon {
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+/* 模态框中的收藏按钮图标大小 */
+.favorite-btn-modal .heart-icon {
+    width: 1.3rem;
+    height: 1.3rem;
 }
 
 /* 卡片上的收藏按钮 */

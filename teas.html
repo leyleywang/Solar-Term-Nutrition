@@ -314,8 +314,36 @@
         }
         
         .empty-state-icon {
-            font-size: 4rem;
-            margin-bottom: 20px;
+            width: 5rem;
+            height: 5rem;
+            margin: 0 auto 20px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M12,2A10,10 0 0,1 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M7,8H17A1,1 0 0,1 18,9A1,1 0 0,1 17,10H7A1,1 0 0,1 6,9A1,1 0 0,1 7,8M8,11H16A1,1 0 0,1 17,12A1,1 0 0,1 16,13H8A1,1 0 0,1 7,12A1,1 0 0,1 8,11M10,14H14A1,1 0 0,1 15,15A1,1 0 0,1 14,16H10A1,1 0 0,1 9,15A1,1 0 0,1 10,14Z"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .tea-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #FFF8E7, #F5F5DC);
+        }
+
+        .tea-placeholder-icon {
+            width: 3rem;
+            height: 3rem;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M12,2A10,10 0 0,1 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M7,8H17A1,1 0 0,1 18,9A1,1 0 0,1 17,10H7A1,1 0 0,1 6,9A1,1 0 0,1 7,8M8,11H16A1,1 0 0,1 17,12A1,1 0 0,1 16,13H8A1,1 0 0,1 7,12A1,1 0 0,1 8,11M10,14H14A1,1 0 0,1 15,15A1,1 0 0,1 14,16H10A1,1 0 0,1 9,15A1,1 0 0,1 10,14Z"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .tea-placeholder-large .tea-placeholder-icon {
+            width: 5rem;
+            height: 5rem;
         }
         
         .empty-state-text {
@@ -476,7 +504,7 @@
             if (filteredTeas.length === 0) {
                 container.innerHTML = `
                     <div class="empty-state" style="grid-column: 1 / -1;">
-                        <div class="empty-state-icon">🍵</div>
+                        <div class="empty-state-icon"></div>
                         <div class="empty-state-text">暂无符合条件的茶饮</div>
                         <p style="color: var(--text-brown);">请尝试选择其他季节</p>
                     </div>
@@ -501,7 +529,7 @@
                 
                 card.innerHTML = `
                     <div class="tea-image-container">
-                        <img src="${tea.image}" alt="${tea.name}" class="tea-image" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'width:100%;height:100%;display:flex;justify-content:center;align-items:center;font-size:3rem;background:linear-gradient(135deg,#FFF8E7,#F5F5DC);\\'>🍵</div>';">
+                        <img src="${tea.image}" alt="${tea.name}" class="tea-image" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\\'tea-placeholder\\'><div class=\\'tea-placeholder-icon\\'></div></div>';">
                     </div>
                     <div class="tea-card-header">
                         <div class="tea-card-info">
@@ -529,22 +557,22 @@
             
             // 适合体质标签
             const suitableTags = tea.suitableFor ? tea.suitableFor.map(s => 
-                `<span class="modal-tag suitable">✅ ${s}</span>`
+                `<span class="modal-tag suitable">${s}</span>`
             ).join('') : '';
             
             // 避免体质标签
             const avoidTags = tea.avoidFor ? tea.avoidFor.map(s => 
-                `<span class="modal-tag avoid">❌ ${s}</span>`
+                `<span class="modal-tag avoid">${s}</span>`
             ).join('') : '';
             
             // 季节标签
             const seasonTags = tea.bestSeason.split('、').map(s => 
-                `<span class="modal-tag season">🌱 ${s}</span>`
+                `<span class="modal-tag season">${s}</span>`
             ).join('');
             
             body.innerHTML = `
                 <div class="modal-image-container">
-                    <img src="${tea.image}" alt="${tea.name}" class="modal-image" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'width:100%;height:100%;display:flex;justify-content:center;align-items:center;font-size:5rem;background:linear-gradient(135deg,#FFF8E7,#F5F5DC);\\'>🍵</div>';">
+                    <img src="${tea.image}" alt="${tea.name}" class="modal-image" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\\'tea-placeholder tea-placeholder-large\\'><div class=\\'tea-placeholder-icon\\'></div></div>';">
                 </div>
                 
                 <div class="modal-description">${tea.description}</div>

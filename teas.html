@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中医节气养生 - 养生茶饮</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 茶饮页面特定样式 */
+        .filter-section {
+            margin-bottom: 30px;
+        }
+        
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        
+        .filter-tab {
+            padding: 10px 25px;
+            background-color: var(--bg-light);
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text-brown);
+            transition: all 0.3s ease;
+        }
+        
+        .filter-tab:hover {
+            border-color: var(--light-red);
+            color: var(--primary-red);
+        }
+        
+        .filter-tab.active {
+            background: linear-gradient(135deg, var(--primary-red), var(--light-red));
+            color: white;
+            border-color: var(--primary-red);
+        }
+        
+        .teas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .tea-card {
+            background-color: var(--bg-light);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .tea-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow-color);
+        }
+        
+        .tea-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .tea-card-info {
+            flex: 1;
+        }
+        
+        .tea-card-name {
+            font-size: 1.4rem;
+            color: var(--primary-red);
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .tea-card-desc {
+            color: var(--text-brown);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .tea-card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .tea-card-tag {
+            background-color: rgba(139, 0, 0, 0.1);
+            color: var(--primary-red);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+        
+        .tea-card-tag.season {
+            background-color: rgba(34, 139, 34, 0.1);
+            color: #228B22;
+        }
+        
+        /* 茶饮图片样式 */
+        .tea-image-container {
+            width: 100%;
+            height: 180px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            background-color: var(--bg-cream);
+        }
+        
+        .tea-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* 模态框样式 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-overlay.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: var(--bg-light);
+            border-radius: 16px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(135deg, var(--primary-red), var(--light-red));
+            color: white;
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .modal-header-info {
+            flex: 1;
+        }
+        
+        .modal-tea-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .modal-close-btn {
+            background: none;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-close-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .modal-body {
+            padding: 25px;
+        }
+        
+        .modal-section {
+            margin-bottom: 25px;
+        }
+        
+        .modal-section-title {
+            font-size: 1.2rem;
+            color: var(--primary-red);
+            font-weight: bold;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .modal-section-title::before {
+            content: '◆';
+            margin-right: 8px;
+            color: var(--light-red);
+        }
+        
+        .modal-image-container {
+            width: 100%;
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background-color: var(--bg-cream);
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .modal-description {
+            color: var(--text-brown);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: rgba(139, 0, 0, 0.03);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-red);
+        }
+        
+        .modal-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-detail-box {
+            background-color: var(--bg-cream);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .modal-detail-label {
+            font-weight: bold;
+            color: var(--primary-red);
+            margin-bottom: 5px;
+        }
+        
+        .modal-detail-content {
+            color: var(--text-brown);
+            line-height: 1.5;
+        }
+        
+        .modal-method {
+            color: var(--text-brown);
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+        
+        .modal-benefits {
+            color: var(--text-brown);
+            line-height: 1.8;
+        }
+        
+        .modal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .modal-tag {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .modal-tag.suitable {
+            background-color: rgba(34, 139, 34, 0.1);
+            color: #228B22;
+        }
+        
+        .modal-tag.avoid {
+            background-color: rgba(139, 0, 0, 0.1);
+            color: var(--primary-red);
+        }
+        
+        .modal-tag.season {
+            background-color: rgba(100, 149, 237, 0.1);
+            color: #6495ED;
+        }
+        
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-brown);
+        }
+        
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state-text {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .filter-tabs {
+                gap: 8px;
+            }
+            
+            .filter-tab {
+                padding: 8px 18px;
+                font-size: 0.9rem;
+            }
+            
+            .teas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 10px;
+                max-height: 95vh;
+            }
+            
+            .modal-header {
+                padding: 20px;
+            }
+            
+            .modal-tea-name {
+                font-size: 1.5rem;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+            
+            .modal-details-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tea-image-container {
+                height: 150px;
+            }
+            
+            .modal-image-container {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>中医节气养生</h1>
+        <p>顺应四时，养生有道</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="solar-terms.html">节气库</a></li>
+            <li><a href="constitution-test.html">体质自测</a></li>
+            <li><a href="teas.html" class="active">养生茶饮</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <!-- 茶饮介绍 -->
+        <section class="card" style="background: linear-gradient(135deg, var(--bg-light), #FFF8E7); border-left: 4px solid var(--primary-red);">
+            <h3 style="color: var(--primary-red); margin-bottom: 10px;">关于养生茶饮</h3>
+            <p style="color: var(--text-brown); line-height: 1.8;">
+                茶饮是中医养生的重要组成部分，不同的茶饮具有不同的功效。根据季节和体质选择合适的茶饮，可以起到调理身体、预防疾病的作用。
+            </p>
+            <p style="color: var(--text-brown); line-height: 1.8; margin-top: 10px;">
+                以下精选多种养生茶饮，每种茶饮都包含详细的配方、冲泡方法和功效说明。您可以根据季节或体质筛选适合自己的茶饮。
+            </p>
+        </section>
+        
+        <!-- 筛选区域 -->
+        <section class="card filter-section">
+            <h2>按季节筛选</h2>
+            <div class="filter-tabs" id="season-filters">
+                <button class="filter-tab active" data-season="all" onclick="filterBySeason('all', this)">全部</button>
+                <button class="filter-tab" data-season="春" onclick="filterBySeason('春', this)">春季</button>
+                <button class="filter-tab" data-season="夏" onclick="filterBySeason('夏', this)">夏季</button>
+                <button class="filter-tab" data-season="秋" onclick="filterBySeason('秋', this)">秋季</button>
+                <button class="filter-tab" data-season="冬" onclick="filterBySeason('冬', this)">冬季</button>
+            </div>
+        </section>
+        
+        <!-- 茶饮列表 -->
+        <section class="card">
+            <h2>养生茶饮大全</h2>
+            <div class="teas-grid" id="teas-container">
+                <!-- 茶饮卡片将通过JavaScript动态生成 -->
+            </div>
+        </section>
+    </main>
+    
+    <!-- 茶饮详情模态框 -->
+    <div class="modal-overlay" id="tea-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-header-info">
+                    <div class="modal-tea-name" id="modal-tea-name">菊花茶</div>
+                </div>
+                <button class="modal-close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- 模态框内容将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>中医节气养生 | 顺应四时，养生有道</p>
+        <p>本网站仅供参考，如有身体不适请及时就医</p>
+    </footer>
+    
+    <script src="js/data.js"></script>
+    <script>
+        let currentFilter = 'all';
+        let selectedTea = null;
+        
+        // 初始化页面
+        function initPage() {
+            renderTeas();
+        }
+        
+        // 按季节筛选
+        function filterBySeason(season, button) {
+            currentFilter = season;
+            
+            // 更新选中状态
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            button.classList.add('active');
+            
+            renderTeas();
+        }
+        
+        // 渲染茶饮列表
+        function renderTeas() {
+            const container = document.getElementById('teas-container');
+            container.innerHTML = '';
+            
+            let filteredTeas = teaRecipesData;
+            
+            if (currentFilter !== 'all') {
+                filteredTeas = teaRecipesData.filter(tea => {
+                    return tea.bestSeason.includes(currentFilter);
+                });
+            }
+            
+            if (filteredTeas.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-state-icon">🍵</div>
+                        <div class="empty-state-text">暂无符合条件的茶饮</div>
+                        <p style="color: var(--text-brown);">请尝试选择其他季节</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredTeas.forEach(tea => {
+                const card = document.createElement('div');
+                card.className = 'tea-card';
+                card.onclick = () => openTeaModal(tea);
+                
+                // 获取最佳季节标签
+                const seasonTags = tea.bestSeason.split('、').map(s => 
+                    `<span class="tea-card-tag season">${s}</span>`
+                ).join('');
+                
+                // 获取适合体质标签
+                const suitableTags = tea.suitableFor ? tea.suitableFor.slice(0, 2).map(s => 
+                    `<span class="tea-card-tag">${s}</span>`
+                ).join('') : '';
+                
+                card.innerHTML = `
+                    <div class="tea-image-container">
+                        <img src="${tea.image}" alt="${tea.name}" class="tea-image" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'width:100%;height:100%;display:flex;justify-content:center;align-items:center;font-size:3rem;background:linear-gradient(135deg,#FFF8E7,#F5F5DC);\\'>🍵</div>';">
+                    </div>
+                    <div class="tea-card-header">
+                        <div class="tea-card-info">
+                            <div class="tea-card-name">${tea.name}</div>
+                            <div class="tea-card-desc">${tea.description}</div>
+                        </div>
+                    </div>
+                    <div class="tea-card-tags">
+                        ${seasonTags}
+                        ${suitableTags}
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+        
+        // 打开茶饮详情模态框
+        function openTeaModal(tea) {
+            selectedTea = tea;
+            
+            document.getElementById('modal-tea-name').textContent = tea.name;
+            
+            const body = document.getElementById('modal-body');
+            
+            // 适合体质标签
+            const suitableTags = tea.suitableFor ? tea.suitableFor.map(s => 
+                `<span class="modal-tag suitable">✅ ${s}</span>`
+            ).join('') : '';
+            
+            // 避免体质标签
+            const avoidTags = tea.avoidFor ? tea.avoidFor.map(s => 
+                `<span class="modal-tag avoid">❌ ${s}</span>`
+            ).join('') : '';
+            
+            // 季节标签
+            const seasonTags = tea.bestSeason.split('、').map(s => 
+                `<span class="modal-tag season">🌱 ${s}</span>`
+            ).join('');
+            
+            body.innerHTML = `
+                <div class="modal-image-container">
+                    <img src="${tea.image}" alt="${tea.name}" class="modal-image" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'width:100%;height:100%;display:flex;justify-content:center;align-items:center;font-size:5rem;background:linear-gradient(135deg,#FFF8E7,#F5F5DC);\\'>🍵</div>';">
+                </div>
+                
+                <div class="modal-description">${tea.description}</div>
+                
+                <div class="modal-details-grid">
+                    <div class="modal-detail-box">
+                        <div class="modal-detail-label">◆ 食材</div>
+                        <div class="modal-detail-content">${tea.ingredients}</div>
+                    </div>
+                </div>
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">冲泡方法</div>
+                    <div class="modal-method">${tea.method}</div>
+                </div>
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">功效</div>
+                    <div class="modal-benefits">${tea.benefits}</div>
+                </div>
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">最佳季节</div>
+                    <div class="modal-tags">
+                        ${seasonTags}
+                    </div>
+                </div>
+                
+                ${suitableTags || avoidTags ? `
+                <div class="modal-section">
+                    <div class="modal-section-title">适合/避免体质</div>
+                    <div class="modal-tags">
+                        ${suitableTags}
+                        ${avoidTags}
+                    </div>
+                </div>
+                ` : ''}
+            `;
+            
+            document.getElementById('tea-modal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('tea-modal').classList.remove('show');
+            document.body.style.overflow = '';
+            selectedTea = null;
+        }
+        
+        // 点击模态框外部关闭
+        document.getElementById('tea-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // ESC键关闭模态框
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('tea-modal').classList.contains('show')) {
+                closeModal();
+            }
+        });
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>

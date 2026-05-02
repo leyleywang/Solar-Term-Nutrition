@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中医节气养生 - 体质自测</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 体质自测页面特定样式 */
+        .test-intro {
+            background: linear-gradient(135deg, var(--bg-light), #FFF8E7);
+            border-left: 4px solid var(--primary-red);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .test-intro h3 {
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+        
+        .test-intro p {
+            color: var(--text-brown);
+            line-height: 1.8;
+        }
+        
+        .progress-container {
+            margin-bottom: 30px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: var(--bg-cream);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-red), var(--light-red));
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            color: var(--text-brown);
+            font-size: 0.95rem;
+        }
+        
+        .question-card {
+            background-color: var(--bg-light);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+        
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-red), var(--light-red));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option-item {
+            padding: 15px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: var(--bg-cream);
+        }
+        
+        .option-item:hover {
+            border-color: var(--light-red);
+            background-color: rgba(139, 0, 0, 0.02);
+        }
+        
+        .option-item.selected {
+            border-color: var(--primary-red);
+            background-color: rgba(139, 0, 0, 0.05);
+        }
+        
+        .option-text {
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            flex: 1;
+            max-width: 150px;
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* 结果展示样式 */
+        .result-card {
+            background-color: var(--bg-light);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+        
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+        
+        .result-title {
+            font-size: 2rem;
+            color: var(--primary-red);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .result-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-brown);
+        }
+        
+        .result-section {
+            margin-bottom: 25px;
+        }
+        
+        .result-section-title {
+            font-size: 1.2rem;
+            color: var(--primary-red);
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .result-section-title::before {
+            content: '◆';
+            margin-right: 8px;
+            color: var(--light-red);
+        }
+        
+        .characteristics-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .characteristics-list li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            border-bottom: 1px dashed var(--border-color);
+            color: var(--text-brown);
+        }
+        
+        .characteristics-list li::before {
+            content: '•';
+            position: absolute;
+            left: 5px;
+            color: var(--light-red);
+            font-weight: bold;
+        }
+        
+        .characteristics-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .diet-box {
+            background-color: rgba(139, 0, 0, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--primary-red);
+        }
+        
+        .diet-box-title {
+            font-weight: bold;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+        
+        .diet-box-content {
+            color: var(--text-brown);
+            line-height: 1.8;
+        }
+        
+        .food-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .food-tag {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .food-tag.suitable {
+            background-color: rgba(34, 139, 34, 0.1);
+            color: #228B22;
+        }
+        
+        .food-tag.avoid {
+            background-color: rgba(139, 0, 0, 0.1);
+            color: var(--primary-red);
+        }
+        
+        .recommendations-section {
+            margin-top: 30px;
+        }
+        
+        .recommendation-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .recommendation-card {
+            background-color: var(--bg-cream);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .recommendation-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px var(--shadow-color);
+        }
+        
+        .recommendation-name {
+            font-size: 1.2rem;
+            color: var(--primary-red);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .recommendation-desc {
+            color: var(--text-brown);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .recommendation-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .recommendation-tag {
+            background-color: rgba(139, 0, 0, 0.1);
+            color: var(--primary-red);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+        
+        .restart-btn {
+            display: block;
+            margin: 30px auto 0;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+        }
+        
+        /* 隐藏的元素 */
+        .hidden {
+            display: none !important;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .question-card {
+                padding: 20px;
+            }
+            
+            .question-text {
+                font-size: 1.15rem;
+            }
+            
+            .result-title {
+                font-size: 1.6rem;
+            }
+            
+            .result-icon {
+                font-size: 3rem;
+            }
+            
+            .recommendation-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>中医节气养生</h1>
+        <p>顺应四时，养生有道</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="solar-terms.html">节气库</a></li>
+            <li><a href="constitution-test.html" class="active">体质自测</a></li>
+            <li><a href="teas.html">养生茶饮</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <!-- 测试介绍 -->
+        <section class="card test-intro" id="test-intro">
+            <h3>关于中医体质自测</h3>
+            <p>中医将人的体质分为九种类型：平和体质、气虚体质、阳虚体质、阴虚体质、痰湿体质、湿热体质、血瘀体质、气郁体质、特禀体质。</p>
+            <p style="margin-top: 10px;">通过以下10道问题，您可以了解自己的体质类型，并获得针对性的饮食建议和养生指导。请根据您的实际情况选择最符合的选项。</p>
+            <p style="margin-top: 10px; font-style: italic; color: var(--text-brown);">⚠️ 提示：本测试仅供参考，如有健康问题请咨询专业医生。</p>
+        </section>
+        
+        <!-- 开始测试按钮 -->
+        <section class="card" id="start-section">
+            <div style="text-align: center; padding: 20px;">
+                <button class="btn" onclick="startTest()" style="padding: 18px 50px; font-size: 1.2rem;">开始自测</button>
+            </div>
+        </section>
+        
+        <!-- 测试进度 -->
+        <section class="card hidden" id="progress-section">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                </div>
+                <div class="progress-text" id="progress-text">第 1 题，共 10 题</div>
+            </div>
+        </section>
+        
+        <!-- 问题区域 -->
+        <section class="question-card hidden" id="question-section">
+            <div id="question-content">
+                <!-- 问题内容将通过JavaScript动态生成 -->
+            </div>
+            <div class="navigation-buttons">
+                <button class="btn btn-light nav-btn" id="prev-btn" onclick="prevQuestion()" disabled>上一题</button>
+                <button class="btn nav-btn" id="next-btn" onclick="nextQuestion()">下一题</button>
+            </div>
+        </section>
+        
+        <!-- 结果区域 -->
+        <section class="hidden" id="result-section">
+            <div class="result-card" id="result-content">
+                <!-- 结果内容将通过JavaScript动态生成 -->
+            </div>
+            
+            <!-- 推荐食谱 -->
+            <section class="card recommendations-section" id="recipe-recommendations">
+                <div class="result-section-title">根据您的体质推荐食谱</div>
+                <div class="recommendation-cards" id="recipe-cards">
+                    <!-- 推荐食谱将通过JavaScript动态生成 -->
+                </div>
+            </section>
+            
+            <!-- 推荐茶饮 -->
+            <section class="card recommendations-section" id="tea-recommendations">
+                <div class="result-section-title">根据您的体质推荐茶饮</div>
+                <div class="recommendation-cards" id="tea-cards">
+                    <!-- 推荐茶饮将通过JavaScript动态生成 -->
+                </div>
+            </section>
+            
+            <button class="btn restart-btn" onclick="restartTest()">重新测试</button>
+        </section>
+    </main>
+    
+    <footer>
+        <p>中医节气养生 | 顺应四时，养生有道</p>
+        <p>本网站仅供参考，如有身体不适请及时就医</p>
+    </footer>
+    
+    <script src="js/data.js"></script>
+    <script>
+        let currentQuestionIndex = 0;
+        let answers = [];
+        let testStarted = false;
+        
+        // 获取体质图标
+        function getConstitutionIcon(constitutionId) {
+            const icons = {
+                'pinghe': '☯️',
+                'qixu': '💪',
+                'yangxu': '🔥',
+                'yinxu': '💧',
+                'tanshi': '🫧',
+                'shire': '🌡️',
+                'xueyu': '💫',
+                'qiyu': '🌀',
+                'texie': '🛡️'
+            };
+            return icons[constitutionId] || '💚';
+        }
+        
+        // 开始测试
+        function startTest() {
+            testStarted = true;
+            currentQuestionIndex = 0;
+            answers = new Array(constitutionData.questions.length).fill(null);
+            
+            document.getElementById('start-section').classList.add('hidden');
+            document.getElementById('progress-section').classList.remove('hidden');
+            document.getElementById('question-section').classList.remove('hidden');
+            
+            displayCurrentQuestion();
+            updateProgress();
+        }
+        
+        // 显示当前问题
+        function displayCurrentQuestion() {
+            const question = constitutionData.questions[currentQuestionIndex];
+            if (!question) return;
+            
+            const container = document.getElementById('question-content');
+            
+            let optionsHtml = question.options.map((option, index) => {
+                const isSelected = answers[currentQuestionIndex] && 
+                    answers[currentQuestionIndex].text === option.text;
+                return `
+                    <div class="option-item ${isSelected ? 'selected' : ''}" 
+                         onclick="selectOption(${currentQuestionIndex}, ${index}, '${option.constitution}')">
+                        <span class="option-text">${option.text}</span>
+                    </div>
+                `;
+            }).join('');
+            
+            container.innerHTML = `
+                <span class="question-number">第 ${currentQuestionIndex + 1} 题</span>
+                <div class="question-text">${question.question}</div>
+                <div class="options-container">
+                    ${optionsHtml}
+                </div>
+            `;
+            
+            updateNavigationButtons();
+        }
+        
+        // 选择选项
+        function selectOption(questionIndex, optionIndex, constitution) {
+            const question = constitutionData.questions[questionIndex];
+            const option = question.options[optionIndex];
+            
+            answers[questionIndex] = {
+                text: option.text,
+                constitution: option.constitution
+            };
+            
+            // 更新选中状态
+            const optionItems = document.querySelectorAll('.option-item');
+            optionItems.forEach((item, index) => {
+                item.classList.toggle('selected', index === optionIndex);
+            });
+            
+            updateNavigationButtons();
+        }
+        
+        // 上一题
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayCurrentQuestion();
+                updateProgress();
+            }
+        }
+        
+        // 下一题
+        function nextQuestion() {
+            if (currentQuestionIndex < constitutionData.questions.length - 1) {
+                currentQuestionIndex++;
+                displayCurrentQuestion();
+                updateProgress();
+            } else {
+                // 显示结果
+                showResult();
+            }
+        }
+        
+        // 更新导航按钮状态
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            prevBtn.disabled = currentQuestionIndex === 0;
+            
+            const hasAnswer = answers[currentQuestionIndex] !== null;
+            nextBtn.disabled = !hasAnswer;
+            
+            if (currentQuestionIndex === constitutionData.questions.length - 1) {
+                nextBtn.textContent = '查看结果';
+            } else {
+                nextBtn.textContent = '下一题';
+            }
+        }
+        
+        // 更新进度
+        function updateProgress() {
+            const progressFill = document.getElementById('progress-fill');
+            const progressText = document.getElementById('progress-text');
+            
+            const progress = ((currentQuestionIndex + 1) / constitutionData.questions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            progressText.textContent = `第 ${currentQuestionIndex + 1} 题，共 ${constitutionData.questions.length} 题`;
+        }
+        
+        // 显示结果
+        function showResult() {
+            const result = calculateConstitutionResult(answers);
+            if (!result) return;
+            
+            // 隐藏测试区域
+            document.getElementById('progress-section').classList.add('hidden');
+            document.getElementById('question-section').classList.add('hidden');
+            document.getElementById('test-intro').classList.add('hidden');
+            
+            // 显示结果区域
+            document.getElementById('result-section').classList.remove('hidden');
+            
+            // 构建结果内容
+            const resultContainer = document.getElementById('result-content');
+            
+            // 适合食物标签
+            const suitableTags = result.suitableFoods.map(food => 
+                `<span class="food-tag suitable">✅ ${food}</span>`
+            ).join('');
+            
+            // 避免食物标签
+            const avoidTags = result.avoidFoods.map(food => 
+                `<span class="food-tag avoid">❌ ${food}</span>`
+            ).join('');
+            
+            // 养生要点
+            const healthTipsHtml = result.healthTips.map(tip => 
+                `<li>${tip}</li>`
+            ).join('');
+            
+            resultContainer.innerHTML = `
+                <div class="result-header">
+                    <div class="result-icon">${getConstitutionIcon(result.id)}</div>
+                    <div class="result-title">${result.name}</div>
+                    <div class="result-subtitle">${result.description}</div>
+                </div>
+                
+                <div class="result-section">
+                    <div class="result-section-title">体质特征</div>
+                    <ul class="characteristics-list">
+                        ${result.characteristics.map(c => `<li>${c}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="result-section">
+                    <div class="result-section-title">饮食原则</div>
+                    <div class="diet-box">
+                        <div class="diet-box-title">◆ 建议</div>
+                        <div class="diet-box-content">${result.dietRecommendations}</div>
+                    </div>
+                </div>
+                
+                <div class="result-section">
+                    <div class="result-section-title">推荐食物</div>
+                    <div class="food-tags">
+                        ${suitableTags}
+                    </div>
+                </div>
+                
+                <div class="result-section">
+                    <div class="result-section-title">避免食物</div>
+                    <div class="food-tags">
+                        ${avoidTags}
+                    </div>
+                </div>
+                
+                <div class="result-section">
+                    <div class="result-section-title">养生建议</div>
+                    <ul class="characteristics-list">
+                        ${healthTipsHtml}
+                    </ul>
+                </div>
+            `;
+            
+            // 显示推荐食谱
+            displayRecommendedRecipes(result.id);
+            
+            // 显示推荐茶饮
+            displayRecommendedTeas(result.id);
+        }
+        
+        // 显示推荐食谱
+        function displayRecommendedRecipes(constitutionId) {
+            const recipes = getRecommendedRecipesByConstitution(constitutionId);
+            const container = document.getElementById('recipe-cards');
+            
+            if (recipes.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-brown); text-align: center;">暂无特别推荐的食谱</p>';
+                return;
+            }
+            
+            container.innerHTML = recipes.map(recipe => `
+                <div class="recommendation-card">
+                    <div class="recommendation-name">${recipe.name}</div>
+                    <div class="recommendation-desc">${recipe.description}</div>
+                    <div class="recommendation-tags">
+                        <span class="recommendation-tag">${recipe.termName}节气</span>
+                        ${recipe.suitableFor ? recipe.suitableFor.slice(0, 2).map(s => 
+                            `<span class="recommendation-tag">${s}</span>`
+                        ).join('') : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // 显示推荐茶饮
+        function displayRecommendedTeas(constitutionId) {
+            const teas = getRecommendedTeasByConstitution(constitutionId);
+            const container = document.getElementById('tea-cards');
+            
+            if (teas.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-brown); text-align: center;">暂无特别推荐的茶饮</p>';
+                return;
+            }
+            
+            container.innerHTML = teas.map(tea => `
+                <div class="recommendation-card">
+                    <div class="recommendation-name">${tea.name}</div>
+                    <div class="recommendation-desc">${tea.description}</div>
+                    <div class="recommendation-tags">
+                        <span class="recommendation-tag">${tea.bestSeason}</span>
+                        ${tea.suitableFor ? tea.suitableFor.slice(0, 2).map(s => 
+                            `<span class="recommendation-tag">${s}</span>`
+                        ).join('') : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // 重新测试
+        function restartTest() {
+            testStarted = false;
+            currentQuestionIndex = 0;
+            answers = [];
+            
+            // 隐藏结果区域
+            document.getElementById('result-section').classList.add('hidden');
+            
+            // 显示开始区域
+            document.getElementById('start-section').classList.remove('hidden');
+            document.getElementById('test-intro').classList.remove('hidden');
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化时不做额外操作
+        });
+    </script>
+</body>
+</html>

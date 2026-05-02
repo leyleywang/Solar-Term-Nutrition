@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中医节气养生 - 节气库</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 节气库页面特定样式 */
+        .season-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .season-tab {
+            padding: 12px 30px;
+            background-color: var(--bg-light);
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--text-brown);
+            transition: all 0.3s ease;
+        }
+        
+        .season-tab:hover {
+            border-color: var(--primary-red);
+            color: var(--primary-red);
+        }
+        
+        .season-tab.active {
+            background: linear-gradient(135deg, var(--primary-red), var(--light-red));
+            color: white;
+            border-color: var(--primary-red);
+        }
+        
+        .season-tab::before {
+            margin-right: 8px;
+        }
+        
+        .season-tab.spring::before { content: '🌱'; }
+        .season-tab.summer::before { content: '☀️'; }
+        .season-tab.autumn::before { content: '🍂'; }
+        .season-tab.winter::before { content: '❄️'; }
+        
+        .terms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .term-card {
+            background-color: var(--bg-light);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .term-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow-color);
+        }
+        
+        .term-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .term-card-info {
+            flex: 1;
+        }
+        
+        .term-card-name {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .term-card-date {
+            font-size: 0.95rem;
+            color: var(--text-brown);
+        }
+        
+        .term-card-season {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-red), var(--light-red));
+            color: white;
+            padding: 3px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+        
+        .term-card-desc {
+            color: var(--text-brown);
+            line-height: 1.6;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .term-card-recipes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .term-card-recipe-tag {
+            background-color: rgba(139, 0, 0, 0.1);
+            color: var(--primary-red);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+        
+        /* 模态框样式 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-overlay.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: var(--bg-light);
+            border-radius: 16px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(135deg, var(--primary-red), var(--light-red));
+            color: white;
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .modal-header-info {
+            flex: 1;
+        }
+        
+        .modal-term-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .modal-term-date {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .modal-close-btn {
+            background: none;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-close-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .modal-body {
+            padding: 25px;
+        }
+        
+        .modal-section {
+            margin-bottom: 25px;
+        }
+        
+        .modal-section-title {
+            font-size: 1.2rem;
+            color: var(--primary-red);
+            font-weight: bold;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .modal-section-title::before {
+            content: '◆';
+            margin-right: 8px;
+            color: var(--light-red);
+        }
+        
+        .modal-health-tips {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .modal-health-tips li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            border-bottom: 1px dashed var(--border-color);
+            color: var(--text-brown);
+        }
+        
+        .modal-health-tips li::before {
+            content: '•';
+            position: absolute;
+            left: 5px;
+            color: var(--light-red);
+            font-weight: bold;
+        }
+        
+        .modal-health-tips li:last-child {
+            border-bottom: none;
+        }
+        
+        .modal-diet-principle {
+            background-color: rgba(139, 0, 0, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-red);
+            color: var(--text-brown);
+            line-height: 1.6;
+        }
+        
+        .modal-recipes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .modal-recipe-card {
+            background-color: var(--bg-cream);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .modal-recipe-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .modal-recipe-name {
+            font-size: 1.3rem;
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+        
+        .modal-recipe-desc {
+            color: var(--text-brown);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .modal-recipe-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .modal-recipe-detail {
+            margin-bottom: 12px;
+        }
+        
+        .modal-recipe-detail-label {
+            font-weight: bold;
+            color: var(--primary-red);
+            margin-bottom: 5px;
+        }
+        
+        .modal-recipe-detail-content {
+            color: var(--text-brown);
+            line-height: 1.6;
+        }
+        
+        /* 收藏列表样式 */
+        .favorites-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border-color);
+        }
+        
+        .favorites-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .favorites-title {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .favorites-title::before {
+            content: '♥';
+            margin-right: 10px;
+            color: var(--primary-red);
+        }
+        
+        .empty-favorites {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-brown);
+        }
+        
+        .empty-favorites-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .season-tabs {
+                gap: 8px;
+            }
+            
+            .season-tab {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+            
+            .terms-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 10px;
+                max-height: 95vh;
+            }
+            
+            .modal-header {
+                padding: 20px;
+            }
+            
+            .modal-term-name {
+                font-size: 1.5rem;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>中医节气养生</h1>
+        <p>顺应四时，养生有道</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="solar-terms.html" class="active">节气库</a></li>
+            <li><a href="constitution-test.html">体质自测</a></li>
+            <li><a href="teas.html">养生茶饮</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <!-- 季节筛选标签 -->
+        <section class="card">
+            <h2>按季节浏览</h2>
+            <div class="season-tabs">
+                <button class="season-tab spring active" data-season="春" onclick="filterBySeason('春', this)">春季</button>
+                <button class="season-tab summer" data-season="夏" onclick="filterBySeason('夏', this)">夏季</button>
+                <button class="season-tab autumn" data-season="秋" onclick="filterBySeason('秋', this)">秋季</button>
+                <button class="season-tab winter" data-season="冬" onclick="filterBySeason('冬', this)">冬季</button>
+            </div>
+        </section>
+        
+        <!-- 节气列表 -->
+        <section class="card">
+            <h2>二十四节气</h2>
+            <div class="terms-grid" id="terms-container">
+                <!-- 节气卡片将通过JavaScript动态生成 -->
+            </div>
+        </section>
+        
+        <!-- 我的收藏 -->
+        <section class="card favorites-section" id="favorites-section">
+            <div class="favorites-header">
+                <h2 class="favorites-title">我的收藏</h2>
+            </div>
+            <div id="favorites-container">
+                <!-- 收藏内容将通过JavaScript动态生成 -->
+            </div>
+        </section>
+    </main>
+    
+    <!-- 节气详情模态框 -->
+    <div class="modal-overlay" id="term-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-header-info">
+                    <div class="modal-term-name" id="modal-term-name">立春</div>
+                    <div class="modal-term-date" id="modal-term-date">2月3-5日</div>
+                </div>
+                <button class="modal-close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- 模态框内容将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>中医节气养生 | 顺应四时，养生有道</p>
+        <p>本网站仅供参考，如有身体不适请及时就医</p>
+    </footer>
+    
+    <script src="js/data.js"></script>
+    <script>
+        let currentSeason = '春';
+        let selectedTerm = null;
+        
+        // 初始化页面
+        function initPage() {
+            renderTerms();
+            renderFavorites();
+        }
+        
+        // 按季节筛选
+        function filterBySeason(season, button) {
+            currentSeason = season;
+            
+            // 更新选中状态
+            document.querySelectorAll('.season-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            button.classList.add('active');
+            
+            renderTerms();
+        }
+        
+        // 渲染节气列表
+        function renderTerms() {
+            const container = document.getElementById('terms-container');
+            container.innerHTML = '';
+            
+            const filteredTerms = solarTermsData.filter(term => term.season === currentSeason);
+            
+            filteredTerms.forEach(term => {
+                const isFavorite = favoritesManager.isTermFavorite(term.id);
+                const card = document.createElement('div');
+                card.className = 'term-card';
+                card.onclick = (e) => {
+                    if (!e.target.closest('.favorite-btn-card')) {
+                        openTermModal(term);
+                    }
+                };
+                
+                const recipeTags = term.recipes ? term.recipes.slice(0, 3).map(r => 
+                    `<span class="term-card-recipe-tag">${r.name}</span>`
+                ).join('') : '';
+                
+                card.innerHTML = `
+                    <div class="term-card-header">
+                        <div class="term-card-info">
+                            <span class="term-card-season">${term.season}季</span>
+                            <div class="term-card-name">${term.name}</div>
+                            <div class="term-card-date">${term.date}</div>
+                        </div>
+                        <button class="favorite-btn-card ${isFavorite ? 'active' : ''}" onclick="event.stopPropagation(); toggleTermFavorite('${term.id}', this)">
+                            <span class="heart-icon"></span>
+                        </button>
+                    </div>
+                    <p class="term-card-desc">${term.description}</p>
+                    <div class="term-card-recipes">
+                        ${recipeTags}
+                        ${term.recipes && term.recipes.length > 3 ? `<span class="term-card-recipe-tag">+${term.recipes.length - 3}个食谱</span>` : ''}
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+        
+        // 渲染收藏列表
+        function renderFavorites() {
+            const container = document.getElementById('favorites-container');
+            const favoriteTerms = favoritesManager.getFavoriteTerms();
+            const favoriteRecipes = favoritesManager.getFavoriteRecipes();
+            
+            if (favoriteTerms.length === 0 && favoriteRecipes.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-favorites">
+                        <div class="empty-favorites-icon">📭</div>
+                        <p>暂无收藏内容</p>
+                        <p style="font-size: 0.95rem; margin-top: 10px;">点击节气或食谱旁的心形图标即可收藏</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            
+            if (favoriteTerms.length > 0) {
+                html += `
+                    <div class="modal-section">
+                        <div class="modal-section-title">收藏的节气</div>
+                        <div class="terms-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;">
+                `;
+                
+                favoriteTerms.forEach(term => {
+                    const isFavorite = favoritesManager.isTermFavorite(term.id);
+                    html += `
+                        <div class="term-card" style="padding: 18px; cursor: pointer;" onclick="openTermModal(solarTermsData.find(t => t.id === '${term.id}'))">
+                            <div class="term-card-header">
+                                <div class="term-card-info">
+                                    <span class="term-card-season">${term.season}季</span>
+                                    <div class="term-card-name" style="font-size: 1.3rem;">${term.name}</div>
+                                    <div class="term-card-date">${term.date}</div>
+                                </div>
+                                <button class="favorite-btn-card active" onclick="event.stopPropagation(); toggleTermFavorite('${term.id}', this); renderFavorites(); renderTerms();">
+                                    <span class="heart-icon"></span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += `</div></div>`;
+            }
+            
+            if (favoriteRecipes.length > 0) {
+                html += `
+                    <div class="modal-section" style="margin-top: 30px;">
+                        <div class="modal-section-title">收藏的食谱</div>
+                        <div class="modal-recipes-list">
+                `;
+                
+                favoriteRecipes.forEach(recipe => {
+                    const isFavorite = favoritesManager.isRecipeFavorite(recipe.id);
+                    html += `
+                        <div class="modal-recipe-card">
+                            <div class="modal-recipe-header">
+                                <div>
+                                    <div class="modal-recipe-name">${recipe.name}</div>
+                                    <span class="tag">${recipe.termName}节气</span>
+                                </div>
+                                <button class="favorite-btn-card active" onclick="toggleRecipeFavorite('${recipe.id}', this); renderFavorites();">
+                                    <span class="heart-icon"></span>
+                                </button>
+                            </div>
+                            <div class="modal-recipe-desc">${recipe.description}</div>
+                            <div class="modal-recipe-tags">
+                                ${recipe.suitableFor ? recipe.suitableFor.map(s => `<span class="tag">${s}</span>`).join('') : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += `</div></div>`;
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        // 切换节气收藏
+        function toggleTermFavorite(termId, button) {
+            const isNowFavorite = favoritesManager.toggleTermFavorite(termId);
+            
+            button.classList.toggle('active', isNowFavorite);
+            
+            showToast(isNowFavorite ? '节气已添加到收藏' : '节气已取消收藏');
+        }
+        
+        // 切换食谱收藏
+        function toggleRecipeFavorite(recipeId, button) {
+            const isNowFavorite = favoritesManager.toggleRecipeFavorite(recipeId);
+            
+            button.classList.toggle('active', isNowFavorite);
+            
+            showToast(isNowFavorite ? '食谱已添加到收藏' : '食谱已取消收藏');
+        }
+        
+        // 打开节气详情模态框
+        function openTermModal(term) {
+            selectedTerm = term;
+            
+            document.getElementById('modal-term-name').textContent = term.name;
+            document.getElementById('modal-term-date').textContent = term.date;
+            
+            const body = document.getElementById('modal-body');
+            const isFavorite = favoritesManager.isTermFavorite(term.id);
+            
+            let recipesHtml = '';
+            if (term.recipes && term.recipes.length > 0) {
+                recipesHtml = term.recipes.map(recipe => {
+                    const isRecipeFavorite = favoritesManager.isRecipeFavorite(recipe.id);
+                    return `
+                        <div class="modal-recipe-card">
+                            <div class="modal-recipe-header">
+                                <div class="modal-recipe-name">${recipe.name}</div>
+                                <button class="favorite-btn-card ${isRecipeFavorite ? 'active' : ''}" onclick="toggleRecipeFavorite('${recipe.id}', this)">
+                                    <span class="heart-icon"></span>
+                                </button>
+                            </div>
+                            <div class="modal-recipe-desc">${recipe.description}</div>
+                            <div class="modal-recipe-tags">
+                                ${recipe.suitableFor ? recipe.suitableFor.map(s => `<span class="tag">${s}</span>`).join('') : ''}
+                            </div>
+                            <div class="modal-recipe-detail">
+                                <div class="modal-recipe-detail-label">◆ 食材</div>
+                                <div class="modal-recipe-detail-content">${recipe.ingredients}</div>
+                            </div>
+                            <div class="modal-recipe-detail">
+                                <div class="modal-recipe-detail-label">◆ 做法</div>
+                                <div class="modal-recipe-detail-content">${recipe.method}</div>
+                            </div>
+                            <div class="modal-recipe-detail">
+                                <div class="modal-recipe-detail-label">◆ 功效</div>
+                                <div class="modal-recipe-detail-content">${recipe.benefits}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            body.innerHTML = `
+                <div class="modal-section">
+                    <div class="modal-section-title">节气简介</div>
+                    <p style="color: var(--text-brown); line-height: 1.8;">${term.description}</p>
+                </div>
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">饮食原则</div>
+                    <div class="modal-diet-principle">${term.dietPrinciples}</div>
+                </div>
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">养生要点</div>
+                    <ul class="modal-health-tips">
+                        ${term.healthTips.map(tip => `<li>${tip}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">推荐食谱</div>
+                    <div class="modal-recipes-list">
+                        ${recipesHtml || '<p style="color: var(--text-brown);">暂无食谱推荐</p>'}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('term-modal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('term-modal').classList.remove('show');
+            document.body.style.overflow = '';
+            selectedTerm = null;
+            renderFavorites();
+            renderTerms();
+        }
+        
+        // 点击模态框外部关闭
+        document.getElementById('term-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // ESC键关闭模态框
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('term-modal').classList.contains('show')) {
+                closeModal();
+            }
+        });
+        
+        // 显示提示消息
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: linear-gradient(135deg, var(--primary-red), var(--light-red));
+                color: white;
+                padding: 15px 30px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                z-index: 2000;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+                font-size: 1.1rem;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '1';
+            }, 100);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>

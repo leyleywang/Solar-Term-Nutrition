@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中医节气养生 - 首页</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 首页特定样式 */
+        .current-term-card {
+            background: linear-gradient(135deg, var(--bg-light), #FFF8E7);
+            border-left: 4px solid var(--primary-red);
+        }
+        
+        .term-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .term-name {
+            font-size: 2rem;
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+        
+        .term-date {
+            font-size: 1.1rem;
+            color: var(--text-brown);
+            background-color: rgba(139, 0, 0, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        
+        .term-season {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-red), var(--light-red));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        
+        .health-tips-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .health-tips-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        
+        .health-tips-list li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--light-red);
+        }
+        
+        .health-tips-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .recipe-card {
+            background-color: var(--bg-light);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow-color);
+        }
+        
+        .recipe-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .recipe-name {
+            font-size: 1.3rem;
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+        
+        .recipe-desc {
+            color: var(--text-brown);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .recipe-tags {
+            margin-bottom: 15px;
+        }
+        
+        .recipe-details {
+            display: none;
+            padding-top: 15px;
+            border-top: 1px dashed var(--border-color);
+        }
+        
+        .recipe-details.show {
+            display: block;
+        }
+        
+        .recipe-section {
+            margin-bottom: 15px;
+        }
+        
+        .recipe-section-title {
+            font-weight: bold;
+            color: var(--primary-red);
+            margin-bottom: 8px;
+        }
+        
+        .recipe-section-content {
+            color: var(--text-brown);
+            line-height: 1.6;
+        }
+        
+        .show-details-btn {
+            background: none;
+            border: none;
+            color: var(--primary-red);
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            padding: 5px 0;
+        }
+        
+        .show-details-btn:hover {
+            text-decoration: underline;
+        }
+        
+        .show-details-btn::after {
+            content: '▼';
+            margin-left: 5px;
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .show-details-btn.expanded::after {
+            transform: rotate(180deg);
+        }
+        
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .quick-link-card {
+            background: linear-gradient(135deg, var(--bg-light), #FFF8E7);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+        
+        .quick-link-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px var(--shadow-color);
+        }
+        
+        .quick-link-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .quick-link-icon.icon-leaf {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/></svg>');
+        }
+
+        .quick-link-icon.icon-medicine {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,7A1,1 0 0,0 10,8V11H7A1,1 0 0,0 6,12V13A1,1 0 0,0 7,14H10V17A1,1 0 0,0 11,18H13A1,1 0 0,0 14,17V14H17A1,1 0 0,0 18,13V12A1,1 0 0,0 17,11H14V8A1,1 0 0,0 13,7H11Z"/></svg>');
+        }
+
+        .quick-link-icon.icon-teacup {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238B0000"><path d="M2,21H20V19H2M20,8V5H18V8H20M20,3A2,2 0 0,1 22,5V8A2,2 0 0,1 20,10H18V13A4,4 0 0,1 14,17H8A4,4 0 0,1 4,13V3H20M16,5H6V13A2,2 0 0,0 8,15H14A2,2 0 0,0 16,13V5Z"/></svg>');
+        }
+        
+        .quick-link-title {
+            font-size: 1.2rem;
+            color: var(--primary-red);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .quick-link-desc {
+            font-size: 0.95rem;
+            color: var(--text-brown);
+        }
+        
+        .favorite-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: var(--text-brown);
+        }
+        
+        .diet-principle {
+            background-color: rgba(139, 0, 0, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 3px solid var(--primary-red);
+        }
+        
+        .diet-principle-title {
+            font-weight: bold;
+            color: var(--primary-red);
+            margin-bottom: 5px;
+        }
+        
+        .diet-principle-content {
+            color: var(--text-brown);
+            line-height: 1.6;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .recipes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .term-name {
+                font-size: 1.6rem;
+            }
+            
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>中医节气养生</h1>
+        <p>顺应四时，养生有道</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="index.html" class="active">首页</a></li>
+            <li><a href="solar-terms.html">节气库</a></li>
+            <li><a href="constitution-test.html">体质自测</a></li>
+            <li><a href="teas.html">养生茶饮</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <!-- 当前节气 -->
+        <section class="card current-term-card" id="current-term-section">
+            <div class="term-header">
+                <div>
+                    <span class="term-season" id="current-term-season">春季</span>
+                    <h2 class="term-name" id="current-term-name">立春</h2>
+                </div>
+                <div class="favorite-status">
+                    <button class="favorite-btn" id="term-favorite-btn" onclick="toggleTermFavorite()">
+                        <span class="heart-icon"></span>
+                    </button>
+                    <span id="term-favorite-text">收藏</span>
+                </div>
+            </div>
+            <span class="term-date" id="current-term-date">2月3-5日</span>
+            <p id="current-term-description" style="margin: 20px 0; color: var(--text-brown); line-height: 1.8;">
+                立春是二十四节气之首，标志着春季开始。此时阳气渐生，万物复苏，养生应顺应阳气生发的特点。
+            </p>
+            
+            <div class="diet-principle">
+                <div class="diet-principle-title">◆ 饮食原则</div>
+                <div class="diet-principle-content" id="current-term-diet-principle">
+                    宜省酸增甘，以养脾气。春季宜多吃温补阳气的食物，同时注意调养脾胃。
+                </div>
+            </div>
+            
+            <h3 style="color: var(--primary-red); margin-bottom: 15px;">◆ 养生要点</h3>
+            <ul class="health-tips-list" id="current-term-health-tips">
+                <li>宜早睡早起，多参加户外活动，舒展筋骨</li>
+                <li>饮食宜清淡，多吃辛温发散的食物，帮助阳气生发</li>
+                <li>保持心情舒畅，避免情绪抑郁</li>
+                <li>注意保暖，特别是颈部、背部和脚部</li>
+                <li>适当增加运动，如散步、太极拳等</li>
+            </ul>
+        </section>
+        
+        <!-- 今日食谱推荐 -->
+        <section class="card" id="recipes-section">
+            <h2>今日食谱推荐</h2>
+            <div class="recipes-grid" id="recipes-container">
+                <!-- 食谱卡片将通过JavaScript动态生成 -->
+            </div>
+        </section>
+        
+        <!-- 快速导航 -->
+        <section class="card">
+            <h2>快速导航</h2>
+            <div class="quick-links">
+                <a href="solar-terms.html" class="quick-link-card">
+                    <div class="quick-link-icon icon-leaf"></div>
+                    <div class="quick-link-title">节气库</div>
+                    <div class="quick-link-desc">了解24节气养生指南</div>
+                </a>
+                <a href="constitution-test.html" class="quick-link-card">
+                    <div class="quick-link-icon icon-medicine"></div>
+                    <div class="quick-link-title">体质自测</div>
+                    <div class="quick-link-desc">测试您的中医体质类型</div>
+                </a>
+                <a href="teas.html" class="quick-link-card">
+                    <div class="quick-link-icon icon-teacup"></div>
+                    <div class="quick-link-title">养生茶饮</div>
+                    <div class="quick-link-desc">精选养生茶配方大全</div>
+                </a>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>中医节气养生 | 顺应四时，养生有道</p>
+        <p>本网站仅供参考，如有身体不适请及时就医</p>
+    </footer>
+    
+    <script src="js/data.js"></script>
+    <script>
+        let currentTerm = null;
+        
+        // 初始化页面
+        function initPage() {
+            // 获取当前节气
+            currentTerm = getCurrentSolarTerm();
+            displayCurrentTerm();
+            
+            // 显示食谱
+            displayRecipes();
+            
+            // 更新收藏状态
+            updateFavoriteStatus();
+        }
+        
+        // 显示当前节气
+        function displayCurrentTerm() {
+            if (!currentTerm) return;
+            
+            document.getElementById('current-term-name').textContent = currentTerm.name;
+            document.getElementById('current-term-date').textContent = currentTerm.date;
+            document.getElementById('current-term-season').textContent = currentTerm.season + '季';
+            document.getElementById('current-term-description').textContent = currentTerm.description;
+            document.getElementById('current-term-diet-principle').textContent = currentTerm.dietPrinciples;
+            
+            // 显示养生要点
+            const tipsContainer = document.getElementById('current-term-health-tips');
+            tipsContainer.innerHTML = '';
+            currentTerm.healthTips.forEach(tip => {
+                const li = document.createElement('li');
+                li.textContent = tip;
+                tipsContainer.appendChild(li);
+            });
+        }
+        
+        // 显示食谱
+        function displayRecipes() {
+            if (!currentTerm || !currentTerm.recipes) return;
+            
+            const container = document.getElementById('recipes-container');
+            container.innerHTML = '';
+            
+            currentTerm.recipes.forEach((recipe, index) => {
+                const isFavorite = favoritesManager.isRecipeFavorite(recipe.id);
+                const card = document.createElement('div');
+                card.className = 'recipe-card';
+                card.innerHTML = `
+                    <div class="recipe-header">
+                        <div class="recipe-name">${recipe.name}</div>
+                        <button class="favorite-btn ${isFavorite ? 'active' : ''}" onclick="toggleRecipeFavorite('${recipe.id}', this)">
+                            <span class="heart-icon"></span>
+                        </button>
+                    </div>
+                    <p class="recipe-desc">${recipe.description}</p>
+                    <div class="recipe-tags">
+                        <span class="tag">${currentTerm.name}节气</span>
+                        ${recipe.suitableFor ? recipe.suitableFor.map(s => `<span class="tag">${s}</span>`).join('') : ''}
+                    </div>
+                    <button class="show-details-btn" onclick="toggleRecipeDetails(this)">查看详情</button>
+                    <div class="recipe-details">
+                        <div class="recipe-section">
+                            <div class="recipe-section-title">◆ 食材</div>
+                            <div class="recipe-section-content">${recipe.ingredients}</div>
+                        </div>
+                        <div class="recipe-section">
+                            <div class="recipe-section-title">◆ 做法</div>
+                            <div class="recipe-section-content">${recipe.method}</div>
+                        </div>
+                        <div class="recipe-section">
+                            <div class="recipe-section-title">◆ 功效</div>
+                            <div class="recipe-section-content">${recipe.benefits}</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        // 切换食谱详情显示
+        function toggleRecipeDetails(button) {
+            const details = button.nextElementSibling;
+            details.classList.toggle('show');
+            button.classList.toggle('expanded');
+            button.textContent = details.classList.contains('show') ? '收起详情' : '查看详情';
+            if (details.classList.contains('show')) {
+                button.innerHTML = '收起详情<span style="margin-left:5px;">▲</span>';
+            } else {
+                button.innerHTML = '查看详情<span style="margin-left:5px;">▼</span>';
+            }
+        }
+        
+        // 切换节气收藏
+        function toggleTermFavorite() {
+            if (!currentTerm) return;
+            
+            const isNowFavorite = favoritesManager.toggleTermFavorite(currentTerm.id);
+            updateFavoriteStatus();
+            
+            // 显示提示
+            showToast(isNowFavorite ? '已添加到收藏' : '已取消收藏');
+        }
+        
+        // 切换食谱收藏
+        function toggleRecipeFavorite(recipeId, button) {
+            const isNowFavorite = favoritesManager.toggleRecipeFavorite(recipeId);
+            
+            button.classList.toggle('active', isNowFavorite);
+            
+            showToast(isNowFavorite ? '食谱已添加到收藏' : '食谱已取消收藏');
+        }
+        
+        // 更新收藏状态显示
+        function updateFavoriteStatus() {
+            if (!currentTerm) return;
+            
+            const isFavorite = favoritesManager.isTermFavorite(currentTerm.id);
+            const btn = document.getElementById('term-favorite-btn');
+            const text = document.getElementById('term-favorite-text');
+            
+            btn.classList.toggle('active', isFavorite);
+            text.textContent = isFavorite ? '已收藏' : '收藏';
+        }
+        
+        // 显示提示消息
+        function showToast(message) {
+            // 创建提示元素
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: linear-gradient(135deg, var(--primary-red), var(--light-red));
+                color: white;
+                padding: 15px 30px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                z-index: 1000;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+                font-size: 1.1rem;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            // 显示动画
+            setTimeout(() => {
+                toast.style.opacity = '1';
+            }, 100);
+            
+            // 3秒后消失
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
